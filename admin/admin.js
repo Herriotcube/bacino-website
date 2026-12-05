@@ -10,7 +10,7 @@
   var SECTIONS = [
     { key: "food", label: "Food" },
     { key: "setlunch", label: "Set Lunch" },
-    { key: "specials", label: "Chef's Specials" },
+    { key: "specials", label: "Christmas & New Year Specials" },
     { key: "drinks", label: "Drinks" }
   ];
 

@@ -189,7 +189,7 @@
   const SECTIONS = [
     { label: "Set Lunch", key: "setlunch" },
     { label: "Alla Carta", key: "food" },
-    { label: "Chef's Specials", key: "specials", special: true },
+    { label: "Christmas & New Year Specials", key: "specials", special: true },
     { label: "Wine & Beverages", key: "drinks" }
   ];
 
