@@ -180,6 +180,17 @@
     });
   }
 
+  const heroFestiveCta = document.getElementById("heroFestiveCta");
+  if (heroFestiveCta) {
+    heroFestiveCta.addEventListener("click", (e) => {
+      e.preventDefault();
+      state.section = "specials";
+      state.tab = sectionData("specials")[0].key;
+      renderMenu();
+      document.getElementById("menu").scrollIntoView({ behavior: "smooth" });
+    });
+  }
+
   /* ===== Menu ===== */
   const sectionSwitchEl = document.getElementById("section-switch");
   const catTabsEl = document.getElementById("cat-tabs");
@@ -198,7 +209,7 @@
     SECTIONS.forEach((s) => {
       const btn = document.createElement("button");
       btn.type = "button";
-      btn.className = "sec-btn" + (s.key === state.section ? " active" : "");
+      btn.className = "sec-btn" + (s.special ? " sec-btn-special" : "") + (s.key === state.section ? " active" : "");
       btn.innerHTML = s.label + (s.special ? '<img src="assets/chefs-special-small.png" alt="Chef\'s Special">' : "");
       btn.addEventListener("click", () => {
         state.section = s.key;

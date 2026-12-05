@@ -110,6 +110,7 @@ br.mobile-break { display: none; }
   border-bottom: 1px solid rgba(42, 32, 25, 0.08);
 }
 .nav-brand {
+  flex: none;
   display: flex;
   align-items: center;
   gap: 12px;
@@ -127,6 +128,7 @@ br.mobile-break { display: none; }
   gap: clamp(18px, 3vw, 38px);
 }
 .nav-link {
+  white-space: nowrap;
   font-weight: 600;
   font-size: 15px;
   letter-spacing: 0.02em;
@@ -417,6 +419,31 @@ br.mobile-break { display: none; }
 }
 .sec-btn.active { background: var(--ink); color: var(--cream-bg); }
 .sec-btn img { height: 22px; width: auto; display: block; flex: none; }
+
+/* ===== Seasonal (html.festive is set by nav-toggle.js until 4 Jan 2027) ===== */
+.festive .nav-brand { position: relative; }
+.festive .nav-brand::before {
+  content: ""; position: absolute; left: 13px; top: -15px;
+  width: 42px; height: 37px;
+  background: url("assets/santa-hat.svg") no-repeat center / contain;
+  transform: rotate(16deg);
+  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.3));
+  pointer-events: none;
+}
+.festive .sec-btn-special { border-color: #1f5a3a; color: #1f5a3a; }
+.festive .sec-btn-special::before {
+  content: "\f2dc"; font-family: "Font Awesome 6 Free"; font-weight: 900;
+  font-size: 14px; color: #b8913f;
+}
+.festive .sec-btn-special.active {
+  color: #fbf3df; border-color: #c9a24a;
+  background:
+    radial-gradient(rgba(255, 255, 255, 0.16) 1px, transparent 1.6px) 0 0 / 14px 14px,
+    radial-gradient(rgba(255, 255, 255, 0.1) 1px, transparent 1.6px) 7px 7px / 14px 14px,
+    linear-gradient(135deg, #22603f, #143f29);
+  box-shadow: 0 0 0 3px rgba(201, 162, 74, 0.2), 0 8px 20px rgba(20, 63, 41, 0.3);
+}
+.festive .sec-btn-special.active::before { color: #e3c27a; }
 .cat-btn {
   font-family: inherit; cursor: pointer;
   font-weight: 700; font-size: 15px; letter-spacing: 0.01em;
@@ -659,7 +686,8 @@ br.mobile-break { display: none; }
   .story-media { justify-content: flex-start; }
   .story-media .story-img { width: 100%; }
 }
-@media (max-width: 820px) {
+/* Top menu collapses into the slide-out drawer below 1080px, where the full row no longer fits. */
+@media (max-width: 1080px) {
   .nav-toggle { display: flex; }
   .nav-links {
     position: fixed; top: 0; right: 0;
@@ -697,6 +725,13 @@ br.mobile-break { display: none; }
     color: var(--ink); font-size: 17px; cursor: pointer;
     margin-bottom: 8px;
   }
+}
+/* Tighter top-menu spacing on narrower desktops. */
+@media (min-width: 1081px) and (max-width: 1280px) {
+  .nav-links { gap: 20px; }
+  .nav .btn-fill { padding: 11px 18px; }
+}
+@media (max-width: 820px) {
   .hero-buttons { justify-content: center; }
   .hero-socials { justify-content: center; }
   .hero-slide-promo { padding: calc(var(--nav-height, 88px) + 16px) 16px 64px; }
@@ -706,6 +741,7 @@ br.mobile-break { display: none; }
   .promo-copy { font-size: 16px; line-height: 1.6; color: #ece3d3; max-width: 34ch; margin: 0 0 22px; }
   .hero-arrow { display: none; }
   .hero-takeaway-list { justify-content: center; }
+  .hero-bg-christmas { object-position: 72% center; }
   .visit2 { grid-template-columns: 1fr; }
   .reserve-modal { grid-template-columns: 1fr; grid-template-rows: 260px 1fr; }
   .reserve-modal .reserve-map { min-height: 260px; height: 260px; }

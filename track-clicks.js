@@ -27,6 +27,7 @@
     if (slide) {
       if (slide.classList.contains("hero-slide-promo")) return "hero_anniversary_banner";
       var t = clean((slide.querySelector("h1") || {}).textContent, 40).toLowerCase();
+      if (t.indexOf("natale") > -1) return "hero_christmas";
       if (t.indexOf("turin") > -1) return "hero_intro";
       if (t.indexOf("happy hour") > -1) return "hero_happy_hour";
       if (t.indexOf("take a taste") > -1) return "hero_takeaway";

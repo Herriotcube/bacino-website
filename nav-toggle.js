@@ -1,3 +1,14 @@
+// Seasonal look (Santa hat on the logo, festive specials button, festive photos):
+// on until the end of 4 Jan 2027 (SGT), then everything reverts by itself.
+(function () {
+  if (Date.now() >= Date.parse("2027-01-04T23:59:59+08:00")) return;
+  document.documentElement.classList.add("festive");
+  [].forEach.call(document.querySelectorAll("img[data-festive-src]"), function (img) {
+    img.src = img.getAttribute("data-festive-src");
+    if (img.hasAttribute("data-festive-alt")) img.alt = img.getAttribute("data-festive-alt");
+  });
+})();
+
 (function () {
   "use strict";
   var toggle = document.getElementById("navToggle");
@@ -32,6 +43,6 @@
     if (e.key === "Escape") closeDrawer();
   });
   window.addEventListener("resize", function () {
-    if (window.innerWidth > 820) closeDrawer();
+    if (window.innerWidth > 1080) closeDrawer();
   });
 })();
