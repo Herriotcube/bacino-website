@@ -430,6 +430,7 @@ br.mobile-break { display: none; }
 .sec-btn img { height: 22px; width: auto; display: block; flex: none; }
 
 /* ===== Seasonal (html.festive is set by nav-toggle.js until 4 Jan 2027) ===== */
+.festive .nav-logo { height: 56px; width: auto; margin: -4px 0; }
 .festive .sec-btn-special { border-color: #1f5a3a; color: #1f5a3a; }
 .festive .sec-btn-special::before {
   content: "\f2dc"; font-family: "Font Awesome 6 Free"; font-weight: 900;
