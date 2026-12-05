@@ -421,15 +421,6 @@ br.mobile-break { display: none; }
 .sec-btn img { height: 22px; width: auto; display: block; flex: none; }
 
 /* ===== Seasonal (html.festive is set by nav-toggle.js until 4 Jan 2027) ===== */
-.festive .nav-brand { position: relative; }
-.festive .nav-brand::before {
-  content: ""; position: absolute; left: 13px; top: -15px;
-  width: 42px; height: 37px;
-  background: url("assets/santa-hat.svg") no-repeat center / contain;
-  transform: rotate(16deg);
-  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.3));
-  pointer-events: none;
-}
 .festive .sec-btn-special { border-color: #1f5a3a; color: #1f5a3a; }
 .festive .sec-btn-special::before {
   content: "\f2dc"; font-family: "Font Awesome 6 Free"; font-weight: 900;

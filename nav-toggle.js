@@ -1,4 +1,4 @@
-// Seasonal look (Santa hat on the logo, festive specials button, festive photos):
+// Seasonal look (festive specials button, festive photos):
 // on until the end of 4 Jan 2027 (SGT), then everything reverts by itself.
 (function () {
   if (Date.now() >= Date.parse("2027-01-04T23:59:59+08:00")) return;
